@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Green Wars - Interactive Lesson</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Strict Times New Roman enforcement per user request */
+        body, h1, h2, h3, h4, p, div, span, li, td, th, button, input, select, textarea {
+            font-family: 'Times New Roman', Times, serif !important;
+        }
+        
+        .paper-texture {
+            background-color: #fdfbf7;
+            background-image: url("data:image/svg+xml,%3Csvg width='6' height='6' viewBox='0 0 6 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%239C92AC' fill-opacity='0.05' fill-rule='evenodd'%3E%3Cpath d='M5 0h1L0 6V5zM6 5v1H5z'/%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .tab-btn.active {
+            background-color: white;
+            color: #14532d; /* green-900 */
+            border-top: 4px solid #16a34a; /* green-600 */
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        }
+        
+        .tab-btn.inactive {
+            background-color: #dcfce7; /* green-100 */
+            color: #15803d; /* green-700 */
+        }
+        
+        .tab-btn.inactive:hover {
+            background-color: #bbf7d0; /* green-200 */
+        }
+
+        /* Animation for feedback */
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="paper-texture text-gray-800 min-h-screen p-4 md:p-8">
+
+    <!-- Header Section -->
+    <header class="bg-green-800 text-white p-6 shadow-lg border-b-8 border-green-600 rounded-t-lg max-w-5xl mx-auto mb-6">
+        <div class="flex flex-col md:flex-row justify-between items-center">
+            <div>
+                <h1 class="text-4xl font-bold italic tracking-wide">The Green Wars</h1>
+                <p class="text-xl mt-2 opacity-90">Science & English Integrated Lesson | Grade 4</p>
+            </div>
+            <div class="hidden md:block text-right mt-4 md:mt-0">
+                <div class="text-lg">Student: <span class="font-bold underline">Grade 4 Bilingual</span></div>
+                <div class="text-sm opacity-75">Date: <span id="current-date"></span></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <div class="max-w-5xl mx-auto mb-0 flex flex-wrap gap-2">
+        <button onclick="switchTab('story')" id="tab-story" class="tab-btn active flex items-center gap-2 px-6 py-3 rounded-t-lg font-bold text-lg transition-colors">
+            <i data-lucide="book-open" class="w-5 h-5"></i> Read Story
+        </button>
+        <button onclick="switchTab('tasks')" id="tab-tasks" class="tab-btn inactive flex items-center gap-2 px-6 py-3 rounded-t-lg font-bold text-lg transition-colors">
+            <i data-lucide="pen-tool" class="w-5 h-5"></i> Student Tasks
+        </button>
+        <button onclick="switchTab('teacher')" id="tab-teacher" class="tab-btn inactive flex items-center gap-2 px-6 py-3 rounded-t-lg font-bold text-lg transition-colors">
+            <i data-lucide="layout" class="w-5 h-5"></i> Teacher Plan
+        </button>
+    </div>
+
+    <main class="max-w-5xl mx-auto bg-white p-8 rounded-b-lg rounded-r-lg shadow-xl min-h-[600px] border border-gray-200 relative">
+
+        <!-- ======================= TAB 1: THE STORY ======================= -->
+        <div id="content-story" class="tab-content block space-y-8 animate-fadeIn">
+            <div class="border-b pb-4 mb-4">
+                <h2 class="text-3xl font-bold text-green-900">The Green Wars</h2>
+                <p class="italic text-gray-600 mt-2">Two friends take action to create a beautiful green town. But what's the best way to help the environment, and is it worth going to prison for?</p>
+            </div>
+
+            <article class="prose lg:prose-xl max-w-none text-gray-800 leading-relaxed">
+                <!-- Plan 1 -->
+                <div class="bg-green-50 p-6 rounded-lg border-l-4 border-green-600 mb-8">
+                    <h3 class="text-2xl font-bold text-green-800 mb-3">Plan 1: Guerrilla gardening</h3>
+                    <p class="mb-2">The time is what the army call 'oh-three-hundred-hours' - three o'clock in the morning. We're in the car park of the sports centre. It's empty except for me and my best friend, Janey and an old truck. It belongs to the company that put grass on the town football pitch last week.</p>
+                    <p class="mb-2">'What are we doing here?' I ask.</p>
+                    <p class="mb-2">'Here's the plan,' says Janey. 'First, we take that truck ...'</p>
+                    <p class="mb-2">'I'm going home,' I say. 'Good night.'</p>
+                    <p class="mb-2">'Then, we drive to the Town Hall. And then we use the grass in the truck to cover the high street from top to bottom. Like one great big garden. Are you ready?'</p>
+                    <p class="mb-2">I think about it for a moment. Then I smile. 'OK,' I say. 'Let's go.'</p>
+                    <hr class="border-green-200 my-4"/>
+                    <p class="font-semibold text-red-800">Result: The judge says we committed a crime. I get 150 hours of community service. Janey gets 300 hours.</p>
+                </div>
+
+                <!-- Plan 2 -->
+                <div class="bg-yellow-50 p-6 rounded-lg border-l-4 border-yellow-500 mb-8">
+                    <h3 class="text-2xl font-bold text-yellow-800 mb-3">Plan 2: The bamboo forest</h3>
+                    <p class="mb-2">Every September, our town has a festival. Crowds of happy people eat hotdogs and wave little flags. Then everyone goes to the park on the edge of town.</p>
+                    <p class="mb-2">I should be at home packing my bags to go and study engineering at university. But, as soon as everyone has gone to the park, Janey picks me up in another 'borrowed' truck. This one is full of soil.</p>
+                    <p class="mb-2">'Get in,' she says. 'There's enough soil to cover the high street from Baker's Street to Humber Road. I've mixed it with bamboo seeds. It grows really, really fast. Before the festival is over, there will be a mini forest in front of the supermarket. No one will be able to get in or out.'</p>
+                    <p class="mb-2">Janey was right, bamboo grows fast. By the time the council found someone to cut it down, our bamboo forest was taller than the mayor.</p>
+                    <p class="font-semibold text-red-800 mt-2">Result: Janey got six months in prison. I went to university to study Agriculture.</p>
+                </div>
+
+                <!-- Plan 3 -->
+                <div class="bg-blue-50 p-6 rounded-lg border-l-4 border-blue-500 mb-8">
+                    <h3 class="text-2xl font-bold text-blue-800 mb-3">Plan 3: The vertical farm</h3>
+                    <p class="mb-2">I'm wearing my new business suit. My presentation is ready. 'Good morning,' I say. 'During my studies I've learned a lot about city farming.'</p>
+                    <p class="mb-2">I show them the model. 'This is the high street. This is our shopping centre, and this is an old, nine-floor car park. No one has used it for the last two years.'</p>
+                    <p class="mb-2">'I've designed a city farm using the carpark building. There will be eight floors to farm fruit and vegetables. This design will collect rainwater to water the soil. And we will use energy from the sun.'</p>
+                    <p class="mb-2">My project gets the highest marks in my class. But the town council didn't accept my plan. Instead, they decided to sell the site to a company who will build luxury apartments.</p>
+                </div>
+
+                <!-- Plan 4 -->
+                <div class="bg-green-50 p-6 rounded-lg border-l-4 border-green-600 mb-8">
+                    <h3 class="text-2xl font-bold text-green-800 mb-3">Plan 4: Guerrilla gardening 2.0</h3>
+                    <p class="mb-2">This time, I agreed to do part of what Janey wanted. We find a poor neighbourhood. One that never gets any public money. One where the road is full of holes.</p>
+                    <p class="mb-2">One night, we arrive in another 'borrowed' truck. We carefully fill the whole street with soil. But this time we plant vegetable gardens in front of every house. We post letters with instructions so owners know how to grow their own food.</p>
+                    <p class="mb-2">Just as I hoped, the people in this neighbourhood like what we've done! The people from the town council are extremely angry. But the people who live there join their arms together to protect their new gardens. It was the main story on the national evening news!</p>
+                </div>
+
+                <!-- Plan 5 -->
+                <div class="bg-purple-50 p-6 rounded-lg border-l-4 border-purple-600 mb-8">
+                    <h3 class="text-2xl font-bold text-purple-800 mb-3">Plan 5: The right place to fight</h3>
+                    <p class="mb-2">So here I am, in prison. It could be worse. Janey is here too. We both work on the prison farm.</p>
+                    <p class="mb-2">But my next plan does not include returning to prison. One thing I've learned is this: If you want to win the battle, choose the right place to fight.</p>
+                    <p class="mb-2">The old mayor is retiring this year, you see. So the next time I try to re-green my town, I'll enter the election for the job of town mayor.</p>
+                    <p class="font-bold text-lg italic mt-4">Last year I was a guerrilla gardener. Next year I'll be the mayor.</p>
+                </div>
+            </article>
+        </div>
+
+        <!-- ======================= TAB 2: STUDENT TASKS ======================= -->
+        <div id="content-tasks" class="tab-content hidden space-y-12">
+            
+            <!-- Score Report Card (Hidden until checked) -->
+            <div id="score-card" class="hidden bg-green-100 border-2 border-green-600 rounded-lg p-6 mb-8 fade-in text-center">
+                <h3 class="text-2xl font-bold text-green-900">Assignment Complete!</h3>
+                <div class="text-4xl font-bold text-green-700 my-4">
+                    Score: <span id="final-score">0</span> / 21
+                </div>
+                <p id="score-message" class="text-lg italic text-green-800"></p>
+            </div>
+
+            <div class="flex justify-between items-center border-b pb-4">
+                <h2 class="text-3xl font-bold text-green-900">Activities & Tasks</h2>
+                <button onclick="checkAnswers()" class="bg-green-600 text-white px-6 py-2 rounded-full font-bold shadow hover:bg-green-700 transition flex items-center gap-2">
+                    <i data-lucide="check-circle" class="w-5 h-5"></i> Check Answers
+                </button>
+            </div>
+
+            <!-- Vocabulary Task -->
+            <section class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="bg-green-600 text-white w-8 h-8 flex items-center justify-center rounded-full font-bold">1</span>
+                    <h3 class="text-xl font-bold">Vocabulary Matching</h3>
+                </div>
+                <p class="mb-4 italic text-gray-600">Match the word to its definition.</p>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Definitions List -->
+                    <div class="bg-white p-4 rounded shadow-sm">
+                        <h4 class="font-bold mb-2 border-b">Definitions Key</h4>
+                        <ul class="space-y-2 text-sm">
+                            <li><strong class="text-green-700">a.</strong> growing plants without permission</li>
+                            <li><strong class="text-green-700">b.</strong> a large road vehicle; a lorry</li>
+                            <li><strong class="text-green-700">c.</strong> work done as punishment for a crime</li>
+                            <li><strong class="text-green-700">d.</strong> tall tropical grass that grows fast</li>
+                            <li><strong class="text-green-700">e.</strong> elected leader of a town/city</li>
+                            <li><strong class="text-green-700">f.</strong> brown material plants grow in</li>
+                            <li><strong class="text-green-700">g.</strong> small object that grows into a plant</li>
+                            <li><strong class="text-green-700">h.</strong> group of people governing a town</li>
+                        </ul>
+                    </div>
+
+                    <!-- Input Fields -->
+                    <div class="space-y-3">
+                        <div class="vocab-row flex justify-between items-center bg-white p-2 rounded border" data-correct="b">
+                            <span>1. a truck</span>
+                            <select class="vocab-select border p-1 rounded"><option value="">Select...</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option><option value="f">f</option><option value="g">g</option><option value="h">h</option></select>
+                        </div>
+                        <div class="vocab-row flex justify-between items-center bg-white p-2 rounded border" data-correct="a">
+                            <span>2. guerrilla gardening</span>
+                            <select class="vocab-select border p-1 rounded"><option value="">Select...</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option><option value="f">f</option><option value="g">g</option><option value="h">h</option></select>
+                        </div>
+                        <div class="vocab-row flex justify-between items-center bg-white p-2 rounded border" data-correct="e">
+                            <span>3. a mayor</span>
+                            <select class="vocab-select border p-1 rounded"><option value="">Select...</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option><option value="f">f</option><option value="g">g</option><option value="h">h</option></select>
+                        </div>
+                        <div class="vocab-row flex justify-between items-center bg-white p-2 rounded border" data-correct="f">
+                            <span>4. soil</span>
+                            <select class="vocab-select border p-1 rounded"><option value="">Select...</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option><option value="f">f</option><option value="g">g</option><option value="h">h</option></select>
+                        </div>
+                        <div class="vocab-row flex justify-between items-center bg-white p-2 rounded border" data-correct="h">
+                            <span>5. the council</span>
+                            <select class="vocab-select border p-1 rounded"><option value="">Select...</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option><option value="f">f</option><option value="g">g</option><option value="h">h</option></select>
+                        </div>
+                        <div class="vocab-row flex justify-between items-center bg-white p-2 rounded border" data-correct="g">
+                            <span>6. a seed</span>
+                            <select class="vocab-select border p-1 rounded"><option value="">Select...</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option><option value="f">f</option><option value="g">g</option><option value="h">h</option></select>
+                        </div>
+                        <div class="vocab-row flex justify-between items-center bg-white p-2 rounded border" data-correct="d">
+                            <span>7. bamboo</span>
+                            <select class="vocab-select border p-1 rounded"><option value="">Select...</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option><option value="f">f</option><option value="g">g</option><option value="h">h</option></select>
+                        </div>
+                        <div class="vocab-row flex justify-between items-center bg-white p-2 rounded border" data-correct="c">
+                            <span>8. community service</span>
+                            <select class="vocab-select border p-1 rounded"><option value="">Select...</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option><option value="f">f</option><option value="g">g</option><option value="h">h</option></select>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Task 1 -->
+            <section class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="bg-green-600 text-white w-8 h-8 flex items-center justify-center rounded-full font-bold">2</span>
+                    <h3 class="text-xl font-bold">Task 1: What happens in each plan?</h3>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                     <div class="bg-white p-4 rounded shadow-sm">
+                        <h4 class="font-bold mb-2 border-b">Events Key</h4>
+                        <ul class="space-y-2 text-sm">
+                            <li><strong class="text-green-700">a.</strong> Only Janey goes to prison.</li>
+                            <li><strong class="text-green-700">b.</strong> People in town like this plan.</li>
+                            <li><strong class="text-green-700">c.</strong> Narrator learns something important.</li>
+                            <li><strong class="text-green-700">d.</strong> Narrator surprised plan doesn't work.</li>
+                            <li><strong class="text-green-700">e.</strong> They create a big garden in town centre.</li>
+                        </ul>
+                    </div>
+
+                    <div class="space-y-3">
+                         <div class="task1-row flex justify-between items-center bg-white p-2 rounded border" data-correct="e">
+                            <span>Plan 1: Guerrilla gardening</span>
+                            <select class="task1-select border p-1 rounded"><option value="">Select...</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option></select>
+                        </div>
+                        <div class="task1-row flex justify-between items-center bg-white p-2 rounded border" data-correct="a">
+                            <span>Plan 2: The bamboo forest</span>
+                            <select class="task1-select border p-1 rounded"><option value="">Select...</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option></select>
+                        </div>
+                        <div class="task1-row flex justify-between items-center bg-white p-2 rounded border" data-correct="d">
+                            <span>Plan 3: The vertical farm</span>
+                            <select class="task1-select border p-1 rounded"><option value="">Select...</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option></select>
+                        </div>
+                        <div class="task1-row flex justify-between items-center bg-white p-2 rounded border" data-correct="b">
+                            <span>Plan 4: Guerrilla gardening 2.0</span>
+                            <select class="task1-select border p-1 rounded"><option value="">Select...</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option></select>
+                        </div>
+                        <div class="task1-row flex justify-between items-center bg-white p-2 rounded border" data-correct="c">
+                            <span>Plan 5: The right place to fight</span>
+                            <select class="task1-select border p-1 rounded"><option value="">Select...</option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option></select>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+             <!-- Task 2: True/False -->
+            <section class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="bg-green-600 text-white w-8 h-8 flex items-center justify-center rounded-full font-bold">3</span>
+                    <h3 class="text-xl font-bold">Task 2: True or False?</h3>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- Q1 -->
+                    <div class="task2-row flex flex-col md:flex-row justify-between bg-white p-3 rounded border" data-correct="true">
+                        <span class="md:w-3/4">1. Plan 1 is Janey's idea.</span>
+                        <div class="flex gap-3">
+                            <label><input type="radio" name="q1" value="true"> True</label>
+                            <label><input type="radio" name="q1" value="false"> False</label>
+                        </div>
+                    </div>
+                    <!-- Q2 -->
+                    <div class="task2-row flex flex-col md:flex-row justify-between bg-white p-3 rounded border" data-correct="false">
+                        <span class="md:w-3/4">2. The truck belongs to the narrator.</span>
+                        <div class="flex gap-3">
+                            <label><input type="radio" name="q2" value="true"> True</label>
+                            <label><input type="radio" name="q2" value="false"> False</label>
+                        </div>
+                    </div>
+                    <!-- Q3 -->
+                    <div class="task2-row flex flex-col md:flex-row justify-between bg-white p-3 rounded border" data-correct="true">
+                        <span class="md:w-3/4">3. When Janey goes to prison first, narrator goes to university.</span>
+                        <div class="flex gap-3">
+                            <label><input type="radio" name="q3" value="true"> True</label>
+                            <label><input type="radio" name="q3" value="false"> False</label>
+                        </div>
+                    </div>
+                    <!-- Q4 -->
+                    <div class="task2-row flex flex-col md:flex-row justify-between bg-white p-3 rounded border" data-correct="false">
+                        <span class="md:w-3/4">4. Vertical farm plan has nine floors for food.</span>
+                        <div class="flex gap-3">
+                            <label><input type="radio" name="q4" value="true"> True</label>
+                            <label><input type="radio" name="q4" value="false"> False</label>
+                        </div>
+                    </div>
+                    <!-- Q5 -->
+                    <div class="task2-row flex flex-col md:flex-row justify-between bg-white p-3 rounded border" data-correct="false">
+                        <span class="md:w-3/4">5. Narrator gets a bad mark for the project.</span>
+                        <div class="flex gap-3">
+                            <label><input type="radio" name="q5" value="true"> True</label>
+                            <label><input type="radio" name="q5" value="false"> False</label>
+                        </div>
+                    </div>
+                    <!-- Q6 -->
+                    <div class="task2-row flex flex-col md:flex-row justify-between bg-white p-3 rounded border" data-correct="true">
+                        <span class="md:w-3/4">6. Janey is happy with Guerrilla gardening 2.0.</span>
+                        <div class="flex gap-3">
+                            <label><input type="radio" name="q6" value="true"> True</label>
+                            <label><input type="radio" name="q6" value="false"> False</label>
+                        </div>
+                    </div>
+                    <!-- Q7 -->
+                    <div class="task2-row flex flex-col md:flex-row justify-between bg-white p-3 rounded border" data-correct="true">
+                        <span class="md:w-3/4">7. They continue gardening in prison.</span>
+                        <div class="flex gap-3">
+                            <label><input type="radio" name="q7" value="true"> True</label>
+                            <label><input type="radio" name="q7" value="false"> False</label>
+                        </div>
+                    </div>
+                    <!-- Q8 -->
+                    <div class="task2-row flex flex-col md:flex-row justify-between bg-white p-3 rounded border" data-correct="false">
+                        <span class="md:w-3/4">8. The final plan involves committing a crime.</span>
+                        <div class="flex gap-3">
+                            <label><input type="radio" name="q8" value="true"> True</label>
+                            <label><input type="radio" name="q8" value="false"> False</label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+             <!-- Discussion -->
+            <section class="bg-blue-50 p-6 rounded-lg border border-blue-200">
+                <h3 class="text-xl font-bold mb-4 text-blue-900">Discussion</h3>
+                <p class="mb-4">Do you think Plan 5 (Becoming Mayor) will work? Why or why not?</p>
+                <textarea class="w-full p-4 rounded border border-blue-300 h-24" placeholder="Write your thoughts here..."></textarea>
+            </section>
+        </div>
+
+        <!-- ======================= TAB 3: TEACHER PLAN ======================= -->
+        <div id="content-teacher" class="tab-content hidden space-y-12">
+             <!-- 1. Lesson Dashboard -->
+            <section class="bg-white p-6 rounded-lg shadow-md border border-gray-300">
+                <div class="flex items-center gap-3 mb-4 border-b-2 border-green-800 pb-2">
+                    <i data-lucide="clipboard-list" class="w-8 h-8 text-green-700"></i>
+                    <h2 class="text-3xl font-bold text-green-800">Lesson Overview</h2>
+                </div>
+                <table class="w-full text-left border-collapse border border-gray-400">
+                    <thead class="bg-green-100">
+                        <tr><th class="p-2 border border-gray-400">Component</th><th class="p-2 border border-gray-400">Time</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td class="p-2 border border-gray-400">The Hook (Ninja Gardeners)</td><td class="p-2 border border-gray-400">15 Mins</td></tr>
+                        <tr><td class="p-2 border border-gray-400">Interactive Reading</td><td class="p-2 border border-gray-400">25 Mins</td></tr>
+                        <tr><td class="p-2 border border-gray-400">Tasks & Discussion</td><td class="p-2 border border-gray-400">20 Mins</td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- 2. Interactive Activity -->
+            <section class="bg-gray-100 p-8 rounded-xl shadow-inner border border-gray-300">
+                <div class="flex items-center gap-3 mb-6">
+                    <i data-lucide="scale" class="w-8 h-8 text-blue-800"></i>
+                    <h2 class="text-3xl font-bold text-blue-900">Interactive: The "Good Trouble" Scale</h2>
+                </div>
+                
+                <p class="text-xl mb-6">Discuss with the student: Is it a <strong>Crime</strong> or <strong>Helping</strong>?</p>
+
+                <!-- Scale 1 -->
+                <div class="bg-white p-6 rounded-lg shadow-sm mb-6">
+                    <h4 class="text-lg font-bold mb-4">Scenario 1: Planting Bamboo to block the Supermarket</h4>
+                    <div class="flex justify-between text-xs font-bold mb-2">
+                        <span class="text-red-600">CRIME (Bad)</span>
+                        <span class="text-green-600">HELPING (Good)</span>
+                    </div>
+                    <div class="relative h-4 w-full bg-gradient-to-r from-red-400 via-yellow-200 to-green-400 rounded-full flex justify-between items-center px-1">
+                        <button onclick="setFeedback('s1', 'Too Dangerous!')" class="w-6 h-6 bg-white border-2 border-gray-400 rounded-full hover:scale-125 transition"></button>
+                        <button onclick="setFeedback('s1', 'Complicated...')" class="w-6 h-6 bg-white border-2 border-gray-400 rounded-full hover:scale-125 transition"></button>
+                        <button onclick="setFeedback('s1', 'Totally worth it!')" class="w-6 h-6 bg-white border-2 border-gray-400 rounded-full hover:scale-125 transition"></button>
+                    </div>
+                    <p id="s1-feedback" class="text-center font-bold mt-2 text-blue-800 min-h-[24px]"></p>
+                </div>
+
+                <!-- Scale 2 -->
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <h4 class="text-lg font-bold mb-4">Scenario 2: Fixing a broken street illegally</h4>
+                     <div class="flex justify-between text-xs font-bold mb-2">
+                        <span class="text-red-600">CRIME (Bad)</span>
+                        <span class="text-green-600">HELPING (Good)</span>
+                    </div>
+                    <div class="relative h-4 w-full bg-gradient-to-r from-red-400 via-yellow-200 to-green-400 rounded-full flex justify-between items-center px-1">
+                        <button onclick="setFeedback('s2', 'Still illegal.')" class="w-6 h-6 bg-white border-2 border-gray-400 rounded-full hover:scale-125 transition"></button>
+                        <button onclick="setFeedback('s2', 'A bit of both.')" class="w-6 h-6 bg-white border-2 border-gray-400 rounded-full hover:scale-125 transition"></button>
+                        <button onclick="setFeedback('s2', 'Helping the community!')" class="w-6 h-6 bg-white border-2 border-gray-400 rounded-full hover:scale-125 transition"></button>
+                    </div>
+                    <p id="s2-feedback" class="text-center font-bold mt-2 text-blue-800 min-h-[24px]"></p>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-100 border-t border-gray-300 mt-12 py-8 text-center rounded-lg max-w-5xl mx-auto">
+        <p class="text-gray-600 italic">Created for Science/English Integration • 2026</p>
+    </footer>
+
+    <script>
+        // Init Icons
+        lucide.createIcons();
+        document.getElementById('current-date').textContent = new Date().toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
+
+        // Tab Switching Logic
+        function switchTab(tabId) {
+            // Hide all content
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('block'));
+            
+            // Show selected content
+            document.getElementById('content-' + tabId).classList.remove('hidden');
+            document.getElementById('content-' + tabId).classList.add('block');
+
+            // Update buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+                btn.classList.add('inactive');
+            });
+            document.getElementById('tab-' + tabId).classList.add('active');
+            document.getElementById('tab-' + tabId).classList.remove('inactive');
+        }
+
+        // Teacher Scale Feedback
+        function setFeedback(id, text) {
+            document.getElementById(id + '-feedback').textContent = "Student thinks: " + text;
+        }
+
+        // Grading Logic
+        function checkAnswers() {
+            let score = 0;
+            let total = 21; // 8 Vocab + 5 Task1 + 8 Task2
+
+            // 1. Check Vocabulary
+            document.querySelectorAll('.vocab-row').forEach(row => {
+                const select = row.querySelector('select');
+                const correct = row.getAttribute('data-correct');
+                if (select.value === correct) {
+                    score++;
+                    row.classList.add('bg-green-100', 'border-green-500');
+                    row.classList.remove('bg-red-100', 'border-red-500');
+                } else {
+                    row.classList.add('bg-red-100', 'border-red-500');
+                    row.classList.remove('bg-green-100', 'border-green-500');
+                }
+            });
+
+            // 2. Check Task 1
+            document.querySelectorAll('.task1-row').forEach(row => {
+                const select = row.querySelector('select');
+                const correct = row.getAttribute('data-correct');
+                if (select.value === correct) {
+                    score++;
+                    row.classList.add('bg-green-100', 'border-green-500');
+                    row.classList.remove('bg-red-100', 'border-red-500');
+                } else {
+                    row.classList.add('bg-red-100', 'border-red-500');
+                    row.classList.remove('bg-green-100', 'border-green-500');
+                }
+            });
+
+            // 3. Check Task 2 (Radio Buttons)
+            document.querySelectorAll('.task2-row').forEach(row => {
+                const correct = row.getAttribute('data-correct');
+                const selected = row.querySelector('input:checked');
+                
+                if (selected && selected.value === correct) {
+                    score++;
+                    row.classList.add('bg-green-100', 'border-green-500');
+                    row.classList.remove('bg-red-100', 'border-red-500');
+                } else {
+                    row.classList.add('bg-red-100', 'border-red-500');
+                    row.classList.remove('bg-green-100', 'border-green-500');
+                }
+            });
+
+            // Display Score
+            const scoreCard = document.getElementById('score-card');
+            scoreCard.classList.remove('hidden');
+            document.getElementById('final-score').textContent = score;
+
+            let msg = "";
+            if (score === 21) msg = "Perfect Score! Amazing!";
+            else if (score >= 17) msg = "Excellent work!";
+            else if (score >= 12) msg = "Good job! Review the red boxes.";
+            else msg = "Keep trying! Read the story again.";
+            
+            document.getElementById('score-message').textContent = msg;
+            
+            // Scroll to top of tasks
+            document.getElementById('content-tasks').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
